@@ -16,10 +16,7 @@ This reinforcement learning project implements a Tabular Q-Learning agent from s
 ├── README.md                    # Project documentation and summary
 ├── CSCN8020_Assignment2.ipynb    # Main experimental Jupyter Notebook
 ├── qlearning_experiments.log    # Structured text log file tracking performance
-├── img/                         # Directory containing generated analysis charts
-│   ├── chart1_learning_rate.png # Task 3: Alpha tuning analysis
-│   ├── chart2_exploration.png   # Task 3: Epsilon tuning analysis
-│   └── chart4_best_combo.png    # Task 4: Best combination vs Baseline comparison
+├── img/                         # Supporting images
 └── src/                         # Object-Oriented Python modules
     ├── __init__.py              # Package initialization
     ├── TaxiEnvironmentManager.py# Core Gym wrapper for simulation setup/teardown
@@ -32,12 +29,20 @@ This reinforcement learning project implements a Tabular Q-Learning agent from s
 
 ## 🧠 Q-Learning Implementation Description
 
-The agent utilizes a tabular Temporal-Difference (TD) learning method ($Q$-learning) to maximize long-term cumulative rewards based on the Bellman Equation:
+Our implementation systematically solves the Taxi-v3 problem through four distinct experimental phases:
 
-* **State Space (S):** 500 discrete states representing taxi locations, passenger positions, and destination grids.
-* **Action Space (A):** 6 discrete moves (South, North, East, West, Pick-up, Drop-off).
-* **Policy:** An $\epsilon$-greedy policy explicitly balances exploration and exploitation via `QLearningAgent.choose_action()`.
-* **Update Mechanism:** Values are updated immediately inside `QLearningAgent.update()` after observing the current reward ($R$) and subsequent state ($S'$) served dynamically by the live environment step loop.
+* **Task 1 & 2: OOP Framework & Baseline Training**
+
+  We structured the algorithm using custom object-oriented modules (`QLearningAgent` and `ExperimentRunner`). The agent uses a tabular memory map ($Q$-table) over 500 states and 6 actions, guided by an $\epsilon$-greedy strategy. The baseline agent completed 2,000 episodes with parameters $\alpha = 0.1$, $\epsilon = 0.1$, and $\gamma = 0.9$, automatically exporting full execution logs to `qlearning_experiments.log` and generating three baseline training curves.
+
+* **Task 3: Controlled Hyperparameter Sensitivity Testing**
+
+  To evaluate learning efficiency, we isolated individual parameter impacts across two distinct chart groups. In Chart 1, we tested learning rates ($\alpha = 0.01, 0.001, 0.2, 0.5$) with a fixed Epsilon. In Chart 2, we tested exploration factors ($\epsilon = 0.2, 0.3, 0.7$) with a fixed Alpha. The results revealed that extreme exploration ($\epsilon = 0.7$) creates unstable random driving, while an aggressive update rate ($\alpha = 0.5$) maximizes reward propagation without breaking table stability.
+
+* **Task 4: Optimal Combination Verification**
+
+  Based on empirical data from Task 3, we engineered a customized "Best Combination" using the absolute champion parameters ($\alpha = 0.5$ and $\epsilon = 0.1$). We re-ran the full 2,000-episode training cycle and verified its convergence behavior. The final comparison proved that this specific pairing drastically outpaces the original baseline in learning velocity while maintaining identical, penalty-free convergence stability in the late game.
+
 
 ## 🛠️ Instructions to run the notebook
 
